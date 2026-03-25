@@ -1,33 +1,69 @@
-# 🚀 SISTEMA INTELIGENTE DE MONITORAMENTO DE REDE COM IA
-## ⚡ Arquitetura IA-First para Otimização de Redes em Tempo Real
+# Projeto Sala de Aula Virtual - Monitoramento de Rede
 
----
+Este projeto faz o monitoramento de dispositivos em uma rede local usando `Scapy` e `ping`, registra IP, MAC, status e latência, e pode enviar os dados para uma API.
 
-## 📌 VISÃO GERAL
+## Estrutura
 
-Este projeto implementa um sistema capaz de:
+```text
+projeto_sala_aula_virtual/
+|-- dados/
+|   `-- monitoramento.json
+|-- monitoramento/
+|   |-- monitor.py
+|   `-- teste_ping.py
+|-- .gitignore
+|-- README.md
+`-- requirements.txt
+```
 
-- ✔️ Monitorar a qualidade da rede em tempo real  
-- ✔️ Detectar instabilidades automaticamente  
-- ✔️ Tomar decisões inteligentes com base em IA  
+## Requisitos
 
-📡 Métricas analisadas:
-- Latência  
-- Jitter  
-- Perda de pacotes  
+- Python 3.10 ou superior
+- Dependências do arquivo `requirements.txt`
+- Permissão para executar varredura ARP e `ping` na rede local
 
----
+## Instalação
 
-## 🧠 IA-FIRST (CORE DO PROJETO)
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-> 💡 A Inteligência Artificial é o núcleo do sistema — não um complemento.
+## Como executar
 
-A IA é responsável por:
+Script principal com envio para API e salvamento local:
 
-- 🔍 Detectar anomalias  
-- 📊 Classificar qualidade da rede  
-- ⚙️ Tomar decisões automatizadas  
+```bash
+python monitoramento/monitor.py
+```
 
----
+Script simples de teste local:
 
-## 🏗️ ARQUITETURA DO SISTEMA
+```bash
+python monitoramento/teste_ping.py
+```
+
+## Configurações principais
+
+No arquivo `monitoramento/monitor.py` você pode alterar:
+
+- `NETWORK`: faixa de rede a ser escaneada
+- `API_URL`: endpoint da API para envio das métricas
+- `INTERVAL`: intervalo entre ciclos de coleta
+
+## Saída gerada
+
+Os registros são salvos em `dados/monitoramento.json`, um item por linha em formato JSON.
+
+## Tecnologias usadas
+
+- Python
+- Scapy
+- Requests
+- ThreadPoolExecutor
+
+## Observações
+
+- O projeto foi reorganizado para separar scripts de monitoramento e arquivos de saída.
+- Se a API não estiver disponível, os dados continuam sendo salvos localmente.
