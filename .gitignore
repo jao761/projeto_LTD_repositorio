@@ -1,3 +1,8 @@
 __pycache__/
 *.pyc
 .venv/
+.ipynb_checkpoints/
+dados/*.json
+.idea/
+api/.idea/
+api/target/
