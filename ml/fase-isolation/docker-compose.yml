@@ -1,0 +1,7 @@
+services:
+  detector_anomalias:
+    build: .
+    container_name: pipeline_anomalias
+    volumes:
+      - ./monitoramento.json:/app/monitoramento.json
+      - ./alertas.json:/app/alertas.json

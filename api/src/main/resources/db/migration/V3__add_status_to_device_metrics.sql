@@ -1,0 +1,2 @@
+ALTER TABLE device_metrics
+    ADD COLUMN IF NOT EXISTS status VARCHAR(30);
